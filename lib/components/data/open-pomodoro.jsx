@@ -24,11 +24,11 @@ const tryToStartPomodoro = async () => {
 	const isStopped = isPomodoroStatusStopped(pomodoroStatus)
 
   if (isStopped) {
-		await startPomo()
     Utils.notification('Starting pomodoro...')
+    await startPomo()
   } else {
-		await finishPomo()
     Utils.notification('Pomodoro already started... finishing now')
+    await finishPomo()
   }
 }
 
@@ -37,7 +37,6 @@ export const Widget = () => {
   const [loading, setLoading] = Uebersicht.React.useState(openPomodoroWidget)
 
   const getPomodoroStatus = async () => {
-		console.log("getting status")
     const [statusText] = await Promise.all([
       getPomoStatus("%r"),
     ])
@@ -45,12 +44,10 @@ export const Widget = () => {
 			isStopped: isPomodoroStatusStopped(statusText),
 			statusText: (statusText == "" ? "Pomo Not Started": statusText),
     })
-		console.log("fomr", statusText)
     setLoading(false)
   }
 
   useWidgetRefresh(openPomodoroWidget, getPomodoroStatus, REFRESH_FREQUENCY)
-	console.log("dsafasdf ", REFRESH_FREQUENCY)
 
   if (loading) return <DataWidgetLoader.Widget className="openpomodoro" />
   if (!state) return null
@@ -65,7 +62,7 @@ export const Widget = () => {
   const onClick = async (e) => {
     Utils.clickEffect(e)
     await tryToStartPomodoro()
-    getPomodoroStatus()
+    //getPomodoroStatus()
   }
 
   return (
