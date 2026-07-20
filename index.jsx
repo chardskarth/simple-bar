@@ -8,6 +8,7 @@ import * as Variables from "./lib/styles/core/variables";
 import * as Base from "./lib/styles/core/base";
 import * as Zoom from "./lib/components/data/zoom.jsx";
 import * as Time from "./lib/components/data/time.jsx";
+import * as OpenPomodoro from "./lib/components/data/open-pomodoro.jsx";
 import * as DateDisplay from "./lib/components/data/date-display.jsx";
 import * as Weather from "./lib/components/data/weather.jsx";
 import * as Netstats from "./lib/components/data/netstats.jsx";
@@ -59,6 +60,7 @@ Utils.injectStyles("simple-bar-index-styles", [
   DateDisplay.styles,
   Zoom.styles,
   Time.styles,
+  OpenPomodoro.styles,
   Weather.styles,
   Netstats.styles,
   Cpu.styles,
@@ -145,6 +147,7 @@ function render({ output, error }) {
           <Music.Widget />
           <Mpd.Widget />
           <Weather.Widget />
+          <OpenPomodoro.Widget />
           <Netstats.Widget />
           <Cpu.Widget />
           <Battery.Widget />

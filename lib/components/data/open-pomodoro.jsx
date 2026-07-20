@@ -1,27 +1,23 @@
 import * as Uebersicht from 'uebersicht'
 import * as DataWidget from './data-widget.jsx'
 import * as DataWidgetLoader from './data-widget-loader.jsx'
-import * as Icons from '../icons.jsx'
+import { Playing as IconPlaying } from '../icons/icons.jsx'
 import useWidgetRefresh from '../../hooks/use-widget-refresh'
 import * as Utils from '../../utils'
-import * as Settings from '../../settings'
 import { startPomo, getPomoStatus, finishPomo } from '../../pomodoro.js'
+import { useSimpleBarContext } from '../simple-bar-context.jsx'
 
 export { openPomodoroStyles as styles } from '../../styles/components/data/open-pomodoro'
 
-const settings = Settings.get()
-const { widgets, openPomodoroWidgetOptions } = settings
-const { openPomodoroWidget } = widgets
-const { refreshFrequency, pomodoroDuration } = openPomodoroWidgetOptions
+const { React } = Uebersicht;
 
 const DEFAULT_REFRESH_FREQUENCY = 1000
-const REFRESH_FREQUENCY = Settings.getRefreshFrequency(refreshFrequency, DEFAULT_REFRESH_FREQUENCY)
 
 const isPomodoroStatusStopped = (pomoStatusPercentR) => pomoStatusPercentR == ""
 
 const tryToStartPomodoro = async () => {
-	const pomodoroStatus = await getPomoStatus("%r")
-	const isStopped = isPomodoroStatusStopped(pomodoroStatus)
+  const pomodoroStatus = await getPomoStatus("%r")
+  const isStopped = isPomodoroStatusStopped(pomodoroStatus)
 
   if (isStopped) {
     Utils.notification('Starting pomodoro...')
@@ -33,42 +29,64 @@ const tryToStartPomodoro = async () => {
 }
 
 export const Widget = () => {
-  const [state, setState] = Uebersicht.React.useState()
-  const [loading, setLoading] = Uebersicht.React.useState(openPomodoroWidget)
+  const { displayIndex, settings } = useSimpleBarContext()
+  const { widgets: { openPomodoroWidget }, openPomodoroWidgetOptions } = settings
+  const { refreshFrequency, pomodoroDuration } = openPomodoroWidgetOptions
 
-  const getPomodoroStatus = async () => {
-    const [statusText] = await Promise.all([
-      getPomoStatus("%r"),
-    ])
+  const visible = openPomodoroWidget;
+
+  const [state, setState] = React.useState({
+    isStopped: true,
+    statusText: "loading",
+    loading: true
+  })
+///  const [loading, setLoading] = React.useState(visible)
+
+  const getPomodoroStatus = React.useCallback(async () => {
+    if (!visible) return;
+
+    const [statusText] = await Promise.all([ getPomoStatus("%r"), ])
+    //const [statusText] = ["asdf"]
     setState({
-			isStopped: isPomodoroStatusStopped(statusText),
-			statusText: (statusText == "" ? "Pomo Not Started": statusText),
+      isStopped: isPomodoroStatusStopped(statusText),
+      statusText: (statusText == "" ? "Pomo Not Started" : statusText),
+      loading: false
     })
-    setLoading(false)
-  }
+  })
 
-  useWidgetRefresh(openPomodoroWidget, getPomodoroStatus, REFRESH_FREQUENCY)
+  const refresh = React.useMemo(
+    () =>
+      Utils.getRefreshFrequency(refreshFrequency, DEFAULT_REFRESH_FREQUENCY),
+    [refreshFrequency]
+  );
 
-  if (loading) return <DataWidgetLoader.Widget className="openpomodoro" />
-  if (!state) return null
+  useWidgetRefresh(visible, getPomodoroStatus, refresh)
 
-  const { isStopped, statusText } = state
+  const onClick = React.useCallback(async (e) => {
+    Utils.clickEffect(e)
+    await tryToStartPomodoro()
+    getPomodoroStatus()
+  })
 
-  const classes = Utils.classnames('openpomodoro', {
+  const { isStopped, statusText, loading } = state
+
+  if (loading) return <DataWidgetLoader.Widget className="openpomodoro openpomodoro--loading" />
+  const classes = Utils.classNames('openpomodoro', {
     'openpomodoro--notstarted': isStopped,
     'openpomodoro--started': !isStopped,
   })
 
-  const onClick = async (e) => {
-    Utils.clickEffect(e)
-    await tryToStartPomodoro()
-    //getPomodoroStatus()
-  }
-
   return (
-    <DataWidget.Widget {...{classes, onClick}} disableSlider>
-			{!isStopped && <Icons.Playing />}
+    <DataWidget.Widget {...{ classes, onClick }} disableSlider>
+      {!isStopped && <IconPlaying />}
       {statusText}
     </DataWidget.Widget>
   )
 }
+
+
+
+Widget.displayName = "Open Pomodoro"
+
+
+

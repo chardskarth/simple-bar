@@ -24,7 +24,7 @@ Utils.injectStyles('simple-bar-spaces-styles', [
 ])
 
 const render = ({ output, error }) => {
-  const baseClasses = Utils.classnames('simple-bar simple-bar--spaces', {
+  const baseClasses = Utils.classNames('simple-bar simple-bar--spaces', {
     'simple-bar--floating': settings.global.floatingBar,
     'simple-bar--no-bar-background': settings.global.noBarBg,
     'simple-bar--on-bottom': settings.global.bottomBar,
@@ -50,7 +50,7 @@ const render = ({ output, error }) => {
   const displayId = parseInt(window.location.pathname.replace('/', ''))
   const displayIndex = displays.find((d) => d.id === displayId).index
 
-  const classes = Utils.classnames(baseClasses, { 'simple-bar--no-shadow': shadow !== 'on' })
+  const classes = Utils.classNames(baseClasses, { 'simple-bar--no-shadow': shadow !== 'on' })
 
   Utils.handleBarFocus()
 

@@ -1,6 +1,6 @@
 import UserWidgets from './lib/components/data/user-widgets.jsx'
 import * as Zoom from './lib/components/data/zoom.jsx'
-import * as Time from './lib/components/data/time.jsx'
+// import * as Time from './lib/components/data/time.jsx'
 import * as DateDisplay from './lib/components/data/date-display.jsx'
 import * as Weather from './lib/components/data/weather.jsx'
 import * as Battery from './lib/components/data/battery.jsx'
@@ -16,7 +16,7 @@ import * as Stock from './lib/components/data/stock.jsx'
 import * as Music from './lib/components/data/music.jsx'
 import * as Mpd from './lib/components/data/mpd.jsx'
 import * as BrowserTrack from './lib/components/data/browser-track.jsx'
-import * as Dnd from './lib/components/data/dnd.jsx'
+//import * as Dnd from './lib/components/data/dnd.jsx'
 import * as Specter from './lib/components/data/specter.jsx'
 import * as DataWidgetLoader from './lib/components/data/data-widget-loader.jsx'
 import * as DataWidget from './lib/components/data/data-widget.jsx'
@@ -32,7 +32,7 @@ Utils.injectStyles('simple-bar-data-styles', [
   DataWidget.styles,
   DateDisplay.styles,
   Zoom.styles,
-  Time.styles,
+  //Time.styles,
   Weather.styles,
   Crypto.styles,
   Stock.styles,
@@ -47,13 +47,13 @@ Utils.injectStyles('simple-bar-data-styles', [
   Music.styles,
   Mpd.styles,
   BrowserTrack.styles,
-  Dnd.styles,
+//  Dnd.styles,
   Specter.styles,
   DataWidgetLoader.styles
 ])
 
 const render = () => {
-  const classes = Utils.classnames('simple-bar simple-bar--data', {
+  const classes = Utils.classNames('simple-bar simple-bar--data', {
     'simple-bar--floating': settings.global.floatingBar,
     'simple-bar--no-color-in-data': settings.global.noColorInData,
     'simple-bar--no-bar-background': settings.global.noBarBg,
@@ -80,8 +80,8 @@ const render = () => {
       <Wifi.Widget />
       <Keyboard.Widget />
       <DateDisplay.Widget />
-      <Time.Widget />
-      <Dnd.Widget />
+      {/*<Time.Widget />*/}
+      {/*<Dnd.Widget />*/}
     </div>
   )
 }
